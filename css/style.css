@@ -1,17 +1,422 @@
+
+/* ===== 1. ЦВЕТОВАЯ ПАЛИТРА ИЗ FIGMA ===== */
+:root {
+    /* Основные цвета из 6 кружков Figma */
+    --red: #D6342A;         /* Красный - для акцентов, ошибок */
+    --green: #8AA84D;       /* Зеленый - основной цвет бренда */
+    --orange: #933800;      /* Оранжево-коричневый - категории, кнопки */
+    --dark-green: #3F5A2F;  /* Темно-зеленый - текст, фон */
+    --beige: #D3C3AF;       /* Бежевый - нейтральный фон */
+    --light-green: #F2FAED; /* Светло-зеленый - основной фон страницы */
+    
+    /* Семантические имена для удобства */
+    --primary: var(--green);           /* Основной акцентный цвет */
+    --secondary: var(--dark-green);    /* Вторичный акцентный цвет */
+    --accent: var(--orange);           /* Акцент для категорий, кнопок */
+    --danger: var(--red);              /* Для ошибок, предупреждений, скидок */
+    --neutral-light: var(--beige);     /* Светлый нейтральный фон */
+    --bg-light: var(--light-green);    /* Основной фоновый цвет всей страницы */
+    
+    /* Нейтральные цвета */
+    --text-dark: #000000;              /* Основной цвет текста (черный) */
+    --text-gray: #333333;              /* Вторичный цвет текста (темно-серый) */
+    --text-light: #666666;             /* Третичный цвет текста (серый) */
+    --white: #FFFFFF;                  /* Чистый белый */
+    --black: #000000;                  /* Чистый черный */
+    
+    /* Границы и тени */
+    --border-light: rgba(0, 0, 0, 0.1);    /* Светлая граница */
+    --border-medium: rgba(0, 0, 0, 0.2);   /* Средняя граница */
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);   /* Легкая тень */
+    --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.12);  /* Средняя тень */
+    --shadow-green: 0 6px 20px rgba(138, 168, 77, 0.2); /* Зеленая тень */
+    
+    /* Размеры */
+    --container-width: 1200px;         /* Максимальная ширина контейнера */
+    --border-radius-sm: 8px;           /* Маленькое скругление */
+    --border-radius-md: 12px;          /* Среднее скругление */
+    --border-radius-lg: 24px;          /* Большое скругление */
+    --border-radius-full: 50px;        /* Полное скругление (для кнопок) */
+}
+
+/* ===== 2. СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Паддинги и бордеры включаются в ширину */
+}
+
+html {
+    scroll-behavior: smooth; /* Плавная прокрутка по якорным ссылкам */
+}
+
 body {
-    font-family: Arial, sans-serif;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    line-height: 1.5;
+    background-color: var(--bg-light); /* Светло-зеленый фон всей страницы */
+    color: var(--text-dark);           /* Черный цвет текста по умолчанию */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Основной шрифт */
+    font-size: 16px;                   /* Базовый размер текста */
+    line-height: 1.6;                  /* Межстрочный интервал */
+    min-height: 100vh;                 /* Минимальная высота - весь экран */
+    display: flex;
+    flex-direction: column;
 }
 
-h1 {
-    color: #333;
+.container {
+    max-width: var(--container-width); /* Ограничение ширины контента */
+    margin: 0 auto;                    /* Центрирование контейнера */
+    padding: 0 20px;                   /* Отступы по бокам на мобильных */
+}
+
+/* ===== 3. НАВИГАЦИОННОЕ МЕНЮ ===== */
+.main-nav {
+    background-color: var(--white);    /* Белый фон меню */
+    padding: 15px 0;                   /* Вертикальные отступы */
+    position: sticky;                  /* Липкое меню */
+    top: 0;                            /* Прилипает к верху */
+    z-index: 1000;                     /* Поверх других элементов */
+    box-shadow: var(--shadow-light);   /* Легкая тень под меню */
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;    /* Лого слева, меню справа */
+    align-items: center;
+}
+
+/* Логотип в навигации */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;                         /* Расстояние между иконкой и текстом */
+    text-decoration: none;             /* Убираем подчеркивание */
+}
+
+.logo-icon {
+    font-size: 32px;                   /* Размер иконки логотипа */
+}
+
+.logo-text {
+    font-family: 'IM FELL Great Primer', serif; /* Шрифт логотипа */
+    font-size: 28px;                   /* Размер текста логотипа */
+    font-weight: 400;                  /* Обычное начертание */
+    color: var(--secondary);           /* Темно-зеленый цвет */
+}
+
+/* Меню навигации */
+.nav-menu {
+    display: flex;
+    gap: 40px;                         /* Расстояние между пунктами меню */
+    list-style: none;                  /* Убираем маркеры списка */
+}
+
+.nav-item {
+    font-family: 'Kurale', serif;      /* Шрифт пунктов меню */
+    font-weight: 400;                  /* Обычное начертание */
+    font-size: 36px;                   /* Размер текста из Figma */
+    color: var(--secondary);           /* Темно-зеленый цвет */
+    text-decoration: none;             /* Убираем подчеркивание */
+    padding: 8px 16px;                 /* Внутренние отступы для удобного клика */
+    border-radius: var(--border-radius-sm); /* Слегка закругленные углы */
+    transition: all 0.3s ease;         /* Плавные анимации */
+    position: relative;                /* Для подчеркивания активного пункта */
+}
+
+.nav-item:hover {
+    color: var(--primary);             /* Зеленый цвет при наведении */
+    background-color: rgba(138, 168, 77, 0.1); /* Светло-зеленый фон */
+}
+
+.nav-item.active {
+    color: var(--primary);             /* Зеленый цвет активного пункта */
+}
+
+/* Подчеркивание активного пункта меню */
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 3px;
+    background-color: var(--primary);  /* Зеленая линия */
+    border-radius: 2px;
+}
+
+/* ===== 4. ГЛАВНЫЙ ЗАГОЛОВОК (HERO SECTION) ===== */
+.hero-section {
+    text-align: center;                /* Центрируем содержимое */
+    padding: 100px 20px 150px;         /* Большие отступы сверху и снизу */
+    background: linear-gradient(135deg, var(--white) 0%, var(--neutral-light) 100%); /* Градиентный фон */
+    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); /* Закругление снизу */
+    margin-bottom: 40px;               /* Отступ снизу */
+}
+
+.main-title {
+    font-family: 'IM FELL Great Primer', serif; /* Шрифт заголовка из Figma */
+    font-weight: 400;                  /* Обычное начертание */
+    font-size: 96px;                   /* Размер из Figma: 96px */
+    line-height: 74px;                 /* Высота строки из Figma: 74px */
+    color: var(--text-dark);           /* Черный цвет */
+    width: 441px;                      /* Ширина из Figma */
+    margin: 0 auto 20px;               /* Центрирование и отступ снизу */
     text-align: center;
 }
 
-p {
-    color: #666;
+.main-subtitle {
+    font-family: 'Kurale', serif;      /* Шрифт подзаголовка из Figma */
+    font-weight: 400;                  /* Обычное начертание */
+    font-size: 48px;                   /* Размер из Figma: 48px */
+    line-height: 52px;                 /* Высота строки из Figma: 52px */
+    color: var(--secondary);           /* Темно-зеленый цвет из Figma */
+    width: 544px;                      /* Ширина из Figma */
+    margin: 0 auto;                    /* Центрирование */
     text-align: center;
 }
+
+/* ===== 5. ПРИВЕТСТВЕННАЯ СЕКЦИЯ ===== */
+.welcome-section {
+    background-color: var(--white);    /* Белый фон секции */
+    border-radius: var(--border-radius-lg); /* Закругленные углы */
+    padding: 80px 40px;                /* Внутренние отступы */
+    margin: 0 auto 60px;               /* Центрирование и отступ снизу */
+    max-width: 1000px;                 /* Максимальная ширина */
+    box-shadow: var(--shadow-medium);  /* Тень вокруг секции */
+    text-align: center;                /* Центрируем текст */
+}
+
+.welcome-text {
+    font-family: 'IM FELL Great Primer', serif; /* Шрифт из Figma */
+    font-weight: 400;                  /* Обычное начертание */
+    font-size: 48px;                   /* Размер из Figma: 48px */
+    line-height: 59px;                 /* Высота строки из Figma: 59px */
+    color: var(--text-dark);           /* Черный цвет */
+    width: 704px;                      /* Ширина из Figma */
+    max-width: 100%;                   /* Адаптивность на мобильных */
+    margin: 0 auto 60px;               /* Центрирование и отступ снизу */
+}
+
+/* ===== 6. КАТЕГОРИИ РЕЦЕПТОВ (КРУЖКИ) ===== */
+.categories-section {
+    text-align: center;                /* Центрируем категории */
+    margin-bottom: 80px;               /* Отступ снизу */
+}
+
+.categories-title {
+    font-family: 'Kurale', serif;      /* Шрифт заголовка категорий */
+    font-size: 36px;                   /* Размер заголовка */
+    color: var(--secondary);           /* Темно-зеленый цвет */
+    margin-bottom: 40px;               /* Отступ до категорий */
+}
+
+.categories-container {
+    display: flex;
+    justify-content: center;           /* Центрируем по горизонтали */
+    gap: 60px;                         /* Расстояние между категориями */
+    flex-wrap: wrap;                   /* Перенос на мобильных */
+}
+
+.category-item {
+    width: 180px;                      /* Ширина кружка */
+    height: 180px;                     /* Высота кружка (круг) */
+    border-radius: 50%;                /* Делаем круг */
+    display: flex;
+    flex-direction: column;            /* Текст друг под другом */
+    align-items: center;               /* Центрируем по горизонтали */
+    justify-content: center;           /* Центрируем по вертикали */
+    text-decoration: none;             /* Убираем подчеркивание */
+    transition: all 0.3s ease;         /* Плавные анимации */
+    box-shadow: var(--shadow-medium);  /* Тень вокруг кружка */
+    position: relative;                /* Для дополнительных эффектов */
+}
+
+/* Цвета для каждого кружка категории */
+.category-first {
+    background-color: var(--red);      /* Красный - Первое */
+    color: var(--white);               /* Белый текст */
+}
+
+.category-second {
+    background-color: var(--green);    /* Зеленый - Второе */
+    color: var(--white);               /* Белый текст */
+}
+
+.category-bakery {
+    background-color: var(--orange);   /* Оранжевый - Выпечка */
+    color: var(--white);               /* Белый текст */
+}
+
+.category-dessert {
+    background-color: var(--dark-green); /* Темно-зеленый - Десерты */
+    color: var(--white);               /* Белый текст */
+}
+
+.category-salad {
+    background-color: var(--beige);    /* Бежевый - Салаты */
+    color: var(--text-dark);           /* Темный текст */
+}
+
+.category-drink {
+    background-color: var(--light-green); /* Светло-зеленый - Напитки */
+    color: var(--text-dark);           /* Темный текст */
+}
+
+.category-item:hover {
+    transform: translateY(-8px) scale(1.05); /* Поднимаем и увеличиваем */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15); /* Усиливаем тень */
+}
+
+.category-name {
+    font-family: 'Kurale', serif;      /* Шрифт названия категории */
+    font-size: 24px;                   /* Размер текста */
+    font-weight: 400;                  /* Обычное начертание */
+    margin-top: 10px;                  /* Отступ от иконки */
+}
+
+.category-icon {
+    font-size: 48px;                   /* Размер иконки в кружке */
+    margin-bottom: 5px;                /* Отступ до текста */
+}
+
+/* ===== 7. ПЛАШКИ (КАРТОЧКИ) РЕЦЕПТОВ ===== */
+.recipes-section {
+    padding: 60px 20px;                /* Отступы секции */
+    background-color: var(--white);    /* Белый фон секции */
+    border-radius: var(--border-radius-lg); /* Закругленные углы */
+    margin: 0 auto 80px;               /* Центрирование и отступ */
+    max-width: 1400px;                 /* Максимальная ширина */
+}
+
+.section-title {
+    font-family: 'IM FELL Great Primer', serif; /* Шрифт заголовка секции */
+    font-size: 48px;                   /* Размер заголовка */
+    text-align: center;                /* Центрирование */
+    color: var(--secondary);           /* Темно-зеленый цвет */
+    margin-bottom: 50px;               /* Отступ до карточек */
+}
+
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Адаптивная сетка */
+    gap: 30px;                         /* Расстояние между карточками */
+}
+
+.recipe-card {
+    background-color: var(--white);    /* Белый фон карточки */
+    border-radius: var(--border-radius-md); /* Закругленные углы */
+    overflow: hidden;                  /* Обрезаем содержимое по углам */
+    box-shadow: var(--shadow-light);   /* Легкая тень */
+    transition: all 0.3s ease;         /* Плавные анимации */
+    border: 1px solid var(--border-light); /* Светлая граница */
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);       /* Поднимаем карточку при наведении */
+    box-shadow: var(--shadow-medium);  /* Усиливаем тень */
+}
+
+.recipe-image {
+    width: 100%;                       /* Ширина на всю карточку */
+    height: 200px;                     /* Фиксированная высота изображения */
+    object-fit: cover;                 /* Обрезаем изображение по размеру */
+    background-color: var(--neutral-light); /* Фон если нет изображения */
+}
+
+.recipe-content {
+    padding: 20px;                     /* Внутренние отступы */
+}
+
+.recipe-category {
+    display: inline-block;
+    background-color: var(--primary);  /* Зеленый фон категории */
+    color: var(--white);               /* Белый текст */
+    padding: 4px 12px;                 /* Внутренние отступы */
+    border-radius: var(--border-radius-full); /* Полностью закругленные */
+    font-size: 12px;                   /* Мелкий текст */
+    font-weight: 600;                  /* Полужирный */
+    margin-bottom: 10px;               /* Отступ до заголовка */
+}
+
+.recipe-title {
+    font-family: 'Kurale', serif;      /* Шрифт названия рецепта */
+    font-size: 24px;                   /* Размер заголовка */
+    color: var(--text-dark);           /* Темный цвет текста */
+    margin-bottom: 10px;               /* Отступ до описания */
+}
+
+.recipe-description {
+    color: var(--text-light);          /* Серый цвет описания */
+    font-size: 14px;                   /* Меньший размер текста */
+    line-height: 1.5;                  /* Удобный межстрочный интервал */
+    margin-bottom: 15px;               /* Отступ до мета-информации */
+}
+
+.recipe-meta {
+    display: flex;
+    justify-content: space-between;    /* Распределяем по краям */
+    color: var(--text-gray);           /* Серый цвет мета-информации */
+    font-size: 14px;                   /* Меньший размер текста */
+    border-top: 1px solid var(--border-light); /* Линия разделения */
+    padding-top: 15px;                 /* Отступ от линии */
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;                          /* Расстояние между иконкой и текстом */
+}
+
+/* ===== 8. ФУТЕР (НИЖНИЙ КОЛОНТИТУЛ) ===== */
+.site-footer {
+    background-color: var(--secondary); /* Темно-зеленый фон */
+    color: var(--white);               /* Белый текст */
+    padding: 60px 20px 40px;           /* Внутренние отступы */
+    margin-top: auto;                  /* Прижимаем футер к низу */
+}
+
+.footer-content {
+    text-align: center;                /* Центрируем содержимое */
+    max-width: 800px;                  /* Ограничиваем ширину */
+    margin: 0 auto;                    /* Центрирование */
+}
+
+.footer-logo {
+    font-family: 'IM FELL Great Primer', serif; /* Шрифт логотипа */
+    font-size: 36px;                   /* Размер логотипа */
+    margin-bottom: 20px;               /* Отступ до текста */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;                         /* Расстояние между иконкой и текстом */
+}
+
+.footer-text {
+    font-family: 'IM FELL Great Primer', serif; /* Шрифт текста */
+    font-weight: 400;                  /* Обычное начертание */
+    font-size: 36px;                   /* Размер из Figma: 36px */
+    line-height: 44px;                 /* Высота строки из Figma: 44px */
+    color: var(--white);               /* Белый цвет */
+    width: 669px;                      /* Ширина из Figma */
+    max-width: 100%;                   /* Адаптивность на мобильных */
+    margin: 0 auto 30px;               /* Центрирование и отступ */
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;           /* Центрируем ссылки */
+    gap: 30px;                         /* Расстояние между ссылками */
+    margin-top: 30px;                  /* Отступ сверху */
+    flex-wrap: wrap;                   /* Перенос на мобильных */
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.8);  /* Полупрозрачный белый */
+    text-decoration: none;             /* Убираем подчеркивание */
+    font-size: 16px;                   /* Размер текста */
+    transition: color 0.3s ease;       /* Плавное изменение цвета */
+}
+
+.footer-link:hover {
+    color: var(--white);               /* Ярко-белый при наведении */
+    text-decoration: underline;        /* Подчеркивание при наведении */
+}
+
