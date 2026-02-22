@@ -3,12 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TastyBlog</title>
+    <meta name="description" content="TastyBlog — кулинарная вселенная для тех, кто любит готовить и пробовать новое. Рецепты, мастер-классы и кулинарное вдохновение.">
+    <title>TastyBlog — кулинарные рецепты и вдохновение</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <h1>Добро пожаловать в TastyBlog!</h1>
-    <p>Это стартовая страница моего веб-приложения.</p>
+<body itemscope itemtype="https://schema.org/WebPage">
+    <header class="header" itemprop="name">
+        <h1>TastyBlog</h1>
+        <nav class="nav">
+            <ul>
+                <li><a href="#">Проекты</a></li>
+                <li><a href="#">Рецепты</a></li>
+                <li><a href="#">Продукция</a></li>
+                <li><a href="#">О нас</a></li>
+                <li><a href="#">Кухни</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main" itemprop="mainContent">
+        <section class="about">
+            <h2>О нас</h2>
+            <p>TastyBlog — это кулинарная вселенная для тех, кто любит готовить и пробовать новое. На нашей платформе каждый может не только найти вдохновение, но и поделиться своими рецептами — добавляйте, сохраняйте и вдохновляйте других.</p>
+            <p>Мы верим, что вкусная еда доступна каждому. На TastyBlog вы найдёте рецепты с понятными инструкциями и яркими фото — от новичков до профи. Мы создаём пространство, где можно экспериментировать, учиться и делиться опытом.</p>
+            <p>Мы проводим мастер-классы с шеф-поварами и блогерами, где можно готовить своими руками, узнавать секреты профессионалов и отлично проводить время в компании единомышленников.</p>
+        </section>
+
+        <section class="categories">
+            <h2>Категории</h2>
+            <ul>
+                <li>Vegan</li>
+                <li>Десерты</li>
+                <li>Обед</li>
+                <li>Завтрак</li>
+                <li>Рыба и морепродукты</li>
+                <li>Мясо</li>
+            </ul>
+            <a href="#" class="button">Открыть все ></a>
+        </section>
+
+        <section class="popular-recipes">
+            <h2>Популярные рецепты</h2>
+            <div class="recipes-grid">
+                <article class="recipe-card">
+                    <h3><a href="#">Паста с брокколи и горошком</a></h3>
+                    <p class="time">45 мин</p>
+                </article>
+                <article class="recipe-card">
+                    <h3><a href="#">Блинный торт «Пломбир»</a></h3>
+                    <p class="time">60 мин</p>
+                </article>
+                <article class="recipe-card">
+                    <h3><a href="#">Паста с морепродуктами, шпинатом и вялеными томатами</a></h3>
+                    <p class="time">45 мин</p>
+                </article>
+                <article class="recipe-card">
+                    <h3><a href="#">Салат из свеклы, моркови и горошка с пшеном</a></h3>
+                    <p class="time">45 мин</p>
+                </article>
+                <article class="recipe-card">
+                    <h3><a href="#">Паста с брокколи и горошком</a></h3>
+                    <p class="time">45 мин</p>
+                </article>
+                <article class="recipe-card">
+                    <h3><a href="#">Меренговый рулет</a></h3>
+                    <p class="time">45 мин</p>
+                </article>
+                <article class="recipe-card">
+                    <h3><a href="#">Ролл «Филадельфия»</a></h3>
+                    <p class="time">45 мин</p>
+                </article>
+                <article class="recipe-card">
+                    <h3><a href="#">Омлет с авокадо</a></h3>
+                    <p class="time">45 мин</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="promo">
+            <h2>Фестиваль вкусов</h2>
+            <h3>Шоколадное настроение</h3>
+            <p>Когда за окном холодно и серо, а на душе хочется тепла — приходит время горячего шоколада. Густой, бархатистый, с глубоким вкусом какао и нотками ванили, он словно укутывает в плед с головы до пят. Это не просто напиток, а момент чистого удовольствия, когда можно остановиться, выдохнуть и сказать себе: «всё хорошо».</p>
+            <a href="#" class="button">Подробнее о рецептах</a>
+        </section>
+    </main>
+
+    <footer class="footer" itemprop="footer">
+        <div class="footer-logo">TastyBlog</div>
+        <nav class="footer-nav">
+            <ul>
+                <li><a href="#">Личный кабинет</a></li>
+                <li><a href="#">Мастер-классы</a></li>
+                <li><a href="#">Адреса</a></li>
+                <li><a href="#">О компании</a></li>
+                <li><a href="#">Сотрудничество</a></li>
+                <li><a href="#">Реклама</a></li>
+            </ul>
+        </nav>
+        <div class="footer-contacts">
+            <p>+375 (33) 132-56-78</p>
+            <p>info@tastyblog.com</p>
+        </div>
+        <div class="footer-copyright">
+            <p>© Все права защищены</p>
+        </div>
+    </footer>
+
     <script src="js/script.js"></script>
 </body>
 </html>
