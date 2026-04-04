@@ -1,15 +1,19 @@
-// ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ ВАЛИДАЦИИ ==========
-
 // Валидация названия рецепта (не пустое, минимум 3 символа)
 export const validateRecipeName = (name) => {
   if (!name || name.trim().length === 0) {
     return { isValid: false, message: 'Название рецепта обязательно' };
   }
   if (name.trim().length < 3) {
-    return { isValid: false, message: 'Название должно содержать минимум 3 символа' };
+    return {
+      isValid: false,
+      message: 'Название должно содержать минимум 3 символа',
+    };
   }
   if (name.trim().length > 50) {
-    return { isValid: false, message: 'Название не должно превышать 50 символов' };
+    return {
+      isValid: false,
+      message: 'Название не должно превышать 50 символов',
+    };
   }
   return { isValid: true, message: '' };
 };
@@ -18,7 +22,10 @@ export const validateRecipeName = (name) => {
 export const validateTime = (time) => {
   const timeNum = parseInt(time);
   if (isNaN(timeNum) || timeNum <= 0) {
-    return { isValid: false, message: 'Введите корректное время (положительное число)' };
+    return {
+      isValid: false,
+      message: 'Введите корректное время (положительное число)',
+    };
   }
   if (timeNum > 180) {
     return { isValid: false, message: 'Время не должно превышать 180 минут' };
@@ -32,26 +39,36 @@ export const validateDescription = (description) => {
     return { isValid: false, message: 'Описание рецепта обязательно' };
   }
   if (description.trim().length < 10) {
-    return { isValid: false, message: 'Описание должно содержать минимум 10 символов' };
+    return {
+      isValid: false,
+      message: 'Описание должно содержать минимум 10 символов',
+    };
   }
   if (description.trim().length > 500) {
-    return { isValid: false, message: 'Описание не должно превышать 500 символов' };
+    return {
+      isValid: false,
+      message: 'Описание не должно превышать 500 символов',
+    };
   }
   return { isValid: true, message: '' };
 };
 
-// Валидация URL изображения (опционально)
+// Валидация URL изображения
 export const validateImageUrl = (url) => {
   if (!url || url.trim() === '') {
-    return { isValid: true, message: '' }; // Необязательное поле
+    return { isValid: true, message: '' };
   }
-  // Простая проверка на расширение изображения
   const validExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg'];
   const lowerUrl = url.toLowerCase();
-  const hasValidExtension = validExtensions.some((ext) => lowerUrl.endsWith(ext));
+  const hasValidExtension = validExtensions.some((ext) =>
+    lowerUrl.endsWith(ext)
+  );
 
   if (!hasValidExtension) {
-    return { isValid: false, message: 'Укажите корректный URL изображения (.jpg, .png, .gif)' };
+    return {
+      isValid: false,
+      message: 'Укажите корректный URL изображения (.jpg, .png, .gif)',
+    };
   }
   return { isValid: true, message: '' };
 };
@@ -114,8 +131,6 @@ export const validateRecipeForm = (name, time, description, image) => {
     errors: errors,
   };
 };
-
-// Добавьте в конец файла helpers.js:
 
 // Защита от XSS
 export function escapeHtml(str) {

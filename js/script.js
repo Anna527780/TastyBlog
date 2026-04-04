@@ -18,7 +18,7 @@ import {
   showNotification,
 } from './utils/helpers.js';
 
-// ========== ИНИЦИАЛИЗАЦИЯ ==========
+// ИНИЦИАЛИЗАЦИЯ
 const storage = new StorageManager('tastyblog_recipes', defaultRecipes);
 const modal = new ModalManager('recipe-modal', 'recipe-detail');
 const timer = new Timer();
@@ -33,7 +33,7 @@ let state = {
   editingId: null,
 };
 
-// ========== ОСНОВНЫЕ ФУНКЦИИ ==========
+// ОСНОВНЫЕ ФУНКЦИИ
 function filterRecipes(recipes) {
   let filtered = [...recipes];
 
@@ -41,7 +41,9 @@ function filterRecipes(recipes) {
   const searchInput = document.getElementById('recipe-search');
   const searchTerm = searchInput?.value.toLowerCase().trim() || '';
   if (searchTerm) {
-    filtered = filtered.filter((recipe) => recipe.name.toLowerCase().includes(searchTerm));
+    filtered = filtered.filter((recipe) =>
+      recipe.name.toLowerCase().includes(searchTerm)
+    );
   }
 
   // Категория
@@ -88,7 +90,12 @@ function displayRecipes() {
   } else {
     recipesGrid.innerHTML = pageRecipes
       .map((recipe) =>
-        RecipeCardRenderer.render(recipe, editRecipe, deleteRecipe, openRecipeDetail)
+        RecipeCardRenderer.render(
+          recipe,
+          editRecipe,
+          deleteRecipe,
+          openRecipeDetail
+        )
       )
       .join('');
   }
@@ -118,7 +125,7 @@ function saveAndRefresh(recipes) {
   displayRecipes();
 }
 
-// ========== CRUD ОПЕРАЦИИ ==========
+// CRUD
 function addRecipe(name, time, description, image, category) {
   const newRecipe = {
     id: Date.now().toString(),
@@ -157,7 +164,9 @@ function editRecipe(id) {
   submitBtn.style.background = '#4ecdc4';
   cancelBtn.style.display = 'inline-block';
 
-  document.querySelector('.recipe-form-container').scrollIntoView({ behavior: 'smooth' });
+  document
+    .querySelector('.recipe-form-container')
+    .scrollIntoView({ behavior: 'smooth' });
 }
 
 function updateRecipe(id, name, time, description, image, category) {
@@ -203,7 +212,7 @@ function resetRecipeForm() {
   if (cancelBtn) cancelBtn.style.display = 'none';
 }
 
-// ========== ОТОБРАЖЕНИЕ ДЕТАЛЕЙ ==========
+// ОТОБРАЖЕНИЕ ДЕТАЛЕЙ
 function openRecipeDetail(recipeId) {
   const recipe = state.recipes.find((r) => r.id === recipeId);
   if (!recipe) return;
@@ -254,9 +263,9 @@ function openTimer(minutes, recipeName) {
 function startTimerHandler() {
   const display = document.getElementById('timer-display');
   timer.start(display, (seconds) => {
-    if (seconds === 60) showNotification('⏰ Осталась 1 минута!');
+    if (seconds === 60) showNotification(' Осталась 1 минута!');
     if (seconds === 0) {
-      showNotification('✅ Время вышло! Приятного аппетита!');
+      showNotification(' Время вышло! Приятного аппетита!');
       if (display) {
         display.style.background = '#ff6b6b';
         display.style.color = 'white';
@@ -265,7 +274,7 @@ function startTimerHandler() {
   });
 }
 
-// ========== ФОРМА И ВАЛИДАЦИЯ ==========
+// ФОРМА И ВАЛИДАЦИЯ
 function initRecipeForm() {
   const form = document.getElementById('recipe-form');
   if (!form) return;
@@ -296,7 +305,13 @@ function initRecipeForm() {
 
     input.addEventListener('input', () => clearErrors(input));
   });
-
+  const searchInput = document.getElementById('recipe-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      state.currentPage = 0;
+      displayRecipes();
+    });
+  }
   // Отправка формы
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -317,7 +332,9 @@ function initRecipeForm() {
     );
 
     if (!validation.isValid) {
-      alert('Пожалуйста, исправьте ошибки:\n- ' + validation.errors.join('\n- '));
+      alert(
+        'Пожалуйста, исправьте ошибки:\n- ' + validation.errors.join('\n- ')
+      );
       return;
     }
 
@@ -334,7 +351,13 @@ function initRecipeForm() {
       );
       showNotification('✅ Рецепт успешно обновлен!');
     } else {
-      addRecipe(formData.name, formData.time, formData.description, formData.image, category);
+      addRecipe(
+        formData.name,
+        formData.time,
+        formData.description,
+        formData.image,
+        category
+      );
       showNotification('✅ Рецепт успешно добавлен!');
     }
 
@@ -343,7 +366,7 @@ function initRecipeForm() {
   });
 }
 
-// ========== НАВИГАЦИЯ ==========
+// НАВИГАЦИЯ
 function initNavigation() {
   const leftArrow = document.querySelector('.popular__nav-left');
   const rightArrow = document.querySelector('.popular__nav-right');
@@ -371,7 +394,7 @@ function initNavigation() {
   }
 }
 
-// ========== ТАБЫ ==========
+// ТАБЫ
 function initTabs() {
   const categoryBtns = document.querySelectorAll('.category-compact');
   const allBtn = document.querySelector('.categories-compact__all');
@@ -398,7 +421,7 @@ function initTabs() {
   }
 }
 
-// ========== ОБРАБОТЧИКИ КОММЕНТАРИЕВ ==========
+// ОБРАБОТЧИКИ КОММЕНТАРИЕВ
 function addCommentHandler(recipeId) {
   const author = document.getElementById('comment-author')?.value.trim();
   const text = document.getElementById('comment-text')?.value.trim();
@@ -423,7 +446,7 @@ function deleteCommentHandler(recipeId, index) {
   }
 }
 
-// ========== ГЛОБАЛЬНЫЕ ХЕНДЛЕРЫ ==========
+// ГЛОБАЛЬНЫЕ ХЕНДЛЕРЫ
 window.openRecipeDetailHandler = openRecipeDetail;
 window.openTimerHandler = openTimer;
 window.startTimerHandler = startTimerHandler;
@@ -440,7 +463,7 @@ window.addCommentHandler = addCommentHandler;
 window.deleteCommentHandler = deleteCommentHandler;
 window.modal = modal;
 
-// ========== ДЕЛЕГИРОВАНИЕ СОБЫТИЙ ==========
+// ДЕЛЕГИРОВАНИЕ СОБЫТИЙ
 document.addEventListener('click', (e) => {
   if (e.target.classList.contains('edit-btn')) {
     editRecipe(e.target.dataset.id);
@@ -450,9 +473,8 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ========== ЗАПУСК ==========
+// ЗАПУСК
 document.addEventListener('DOMContentLoaded', () => {
-  // Запрос разрешения на уведомления
   if (Notification.permission === 'default') {
     Notification.requestPermission();
   }
